@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kemang Sari</title>
+
+<style>
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #fff8f5;
+}
+
+/* HEADER */
+header {
+    position: sticky;
+    top: 0;
+    background: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+    z-index: 999;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #c0392b;
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #555;
+    font-size: 14px;
+    position: relative;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #e74c3c;
+    bottom: -5px;
+    left: 0;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+.right {
+    display: flex;
+    align-items: center;
+}
+
+.order-btn {
+    background: linear-gradient(135deg, #ff3e3e, #ff7a18);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(255,80,50,0.4);
+}
+
+.order-btn:hover {
+    transform: scale(1.07);
+}
+
+/* HERO */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 80px;
+    background: linear-gradient(135deg, #ff3e3e, #ff7a18);
+    color: white;
+    border-radius: 0 0 30px 30px;
+}
+
+.hero img {
+    width: 280px;
+    border-radius: 20px;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+/* SECTION */
+section {
+    padding: 60px;
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #c0392b;
+}
+
+/* MENU (SCROLLABLE) */
+.menu-wrapper {
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 10px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px,1fr));
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    padding: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.card h4 {
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.price {
+    font-size: 12px;
+    color: #e74c3c;
+    font-weight: bold;
+}
+/* ORDER */
+#order {
+    text-align: center;
+}
+
+.order-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.order-card {
+    background: white;
+    padding: 20px;
+    border-radius: 20px;
+    width: 180px;
+    text-decoration: none;
+    color: #333;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.order-card img {
+    width: 70px;
+}
+
+.order-card:hover {
+    transform: translateY(-8px);
+}
+
+/* GALLERY SLIDER */
+.gallery {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.gallery img {
+    width: 200px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 15px;
+    scroll-snap-align: start;
+}
+
+
+/* MAP */
+iframe {
+    width: 100%;
+    height: 300px;
+    border-radius: 20px;
+}
+
+/* FOOTER */
+footer {
+    background: #c0392b;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+    }
+
+    .hero img {
+        margin-top: 20px;
+        width: 220px;
+    }
+
+    .cards {
+        justify-content: center;
+    }
+
+    .card {
+        width: 45%;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+/* HP */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .card {
+        width: 100%;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .order-card {
+        width: 100%;
+    }
+
+    .hero h1 {
+        font-size: 26px;
+    }
+}
+
+footer {
+    background:  #c0392b;
+    color: white;
+}
+
+.footer-dark {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-col h3 {
+    margin-bottom: 10px;
+}
+
+.footer-col p {
+    font-size: 14px;
+    margin: 5px 0;
+    color: white;
+    cursor: pointer;
+}
+
+.footer-col p:hover {
+    color: white;
+}
+
+.map-col iframe {
+    width: 100%;
+    height: 150px;
+    border-radius: 10px;
+}
+
+.footer-bottom {
+    border-top: 1px solid  #c0392b;
+    text-align: center;
+    padding: 2px;
+    color: white;
+    font-size: 13px;
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Kemang Sari</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#menu">Menu</a>
+        <a href="#order">Order</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#location">Location</a>
+    </nav>
+
+    <div class="right">
+        <a href="#order" class="order-btn">ORDER NOW</a>
+    </div>
+</header>
+
+<section id="home" class="hero">
+    <div>
+        <h1>NASI UDUK<br>KEMANG SARI</h1>
+        <p>Pondok Kelapa</p>
+    </div>
+    <img src="gmbr8.png">
+</section>
+
+<section id="menu">
+    <h2>Menu</h2>
+
+    <div class="menu-wrapper">
+        <div class="cards">
+
+            <!-- CONTOH 15 MENU -->
+            <div class="card"><img src="1.png"><h4>Nasi Uduk</h4><div class="price">Rp5.000</div></div>
+            <div class="card"><img src="2.png"><h4>Nila Bakar</h4><div class="price">Rp17.000</div></div>
+            <div class="card"><img src="3.png"><h4>Ayam Bakar</h4><div class="price">Rp16.000</div></div>
+            <div class="card"><img src="4.png"><h4>Ayam Goreng</h4><div class="price">Rp15.000</div></div>
+            <div class="card"><img src="5.png"><h4>Nila Goreng</h4><div class="price">Rp16.000</div></div>
+
+            <div class="card"><img src="6.png"><h4>Soto</h4><div class="price">Rp10.000</div></div>
+            <div class="card"><img src="7.png"><h4>Lele</h4><div class="price">Rp11.000</div></div>
+            <div class="card"><img src="8.png"><h4>Lele Goreng</h4><div class="price">Rp12.000</div></div>
+            <div class="card"><img src="9.png"><h4>Sate Ati, Ampela</h4><div class="price">Rp5.000</div></div>
+            <div class="card"><img src="10.png"><h4>Terong</h4><div class="price">Rp5.000</div></div>
+
+            <div class="card"><img src="11.png"><h4>Sate Usus</h4><div class="price">Rp3.000</div></div>
+            <div class="card"><img src="12.png"><h4>Sate Kulit</h4><div class="price">Rp3.000</div></div>
+            <div class="card"><img src="13.png"><h4>Kepala Ayam</h4><div class="price">Rp2.000</div></div>
+            <div class="card"><img src="14.png"><h4>Tempe</h4><div class="price">Rp2.000</div></div>
+            <div class="card"><img src="15.png"><h4>Tahu</h4><div class="price">Rp2.000</div></div>
+
+        </div>
+    </div>
+</section>
+
+
+<section id="order">
+    <h2>Order & Connect With Us</h2>
+    <div class="order-container">
+        <a href="https://gofood.link/a/yokJVkS" class="order-card"><img src="goput.jpg"><p>GoFood</p></a>
+        <a href="https://r.grab.com/g/6-20260417_003314_7dacfefce9224d249526d9d01526ac36_MEXMPS-6-C2KAAX52RPEXCA" class="order-card"><img src="grabfut.jpg"><p>GrabFood</p></a>
+        <a href="https://wa.me/62895365367627" class="order-card" target="_blank">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
+            <p>WhatsApp</p>
+        </a>
+            <a href="https://www.instagram.com/kemangsari_ponkel?igsh=NThhcjdybTIzNGU3" class="order-card">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">
+            <p>@kemangsari_ponkel</p>
+        </a>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <img src="1.png">
+        <img src="5.png">
+        <img src="10.png">
+        <img src="7.png">
+        <img src="3.png">
+        <img src="6.png">
+        <img src="2.png">
+
+    </div>
+</section>
+
+
+<footer id="location">
+
+    <div class="footer-dark">
+
+        <div class="footer-col">
+            <h3>Kemang Sari</h3>
+            <p>GoFood</p>
+            <p>Instagram</p>
+            <p>WhatsApp</p>
+            <p>GrabFood</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>More About Store</h3>
+            <p>Delivery Service</p>
+            <p>Takeaway Orders</p>
+            <p>Contact Us</p>
+            <p>About Us</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Offline Store</h3>
+            <p>📍 Pondok Kelapa</p>
+            <p>📞 0895-6210-05225</p>
+            <p>📸 @kemangsari_ponkel</p>
+        </div>
+
+        <div class="footer-col map-col">
+            <h3>Location</h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.1439967511014!2d106.93482809999999!3d-6.2447469!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e698cc2bf6cedc5%3A0xa057295df154e510!2sNASI%20UDUK%20KEMANGSARI!5e0!3m2!1sid!2sid!4v1776265752004!5m2!1sid!2sid"></iframe>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>Nasi Uduk Kemang Sari © 2001</p>
+    </div>
+
+</footer>
+
+
+</body>
+</html>
